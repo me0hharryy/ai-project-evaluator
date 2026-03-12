@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHealth</title>
+    <!-- Use Inter font for a clean, minimal, professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">GitHealth</div>
+            <nav class="nav">
+                <a href="#">About</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </nav>
+        </header>
+
+        <!-- Main Content (Search / Landing) -->
+        <main class="main-content" id="landing-view">
+            <h1 class="hero-title">Evaluate any open source project instantly.</h1>
+            <p class="hero-subtitle">Input a GitHub repository URL to receive an AI-driven summary, developer skill score, and sustainability prediction.</p>
+            
+            <div class="search-container">
+                <form id="evaluation-form">
+                    <input type="text" id="repo-url" class="search-input" placeholder="https://github.com/owner/repo" required>
+                    <button type="submit" class="analyze-btn" id="analyze-btn">
+                        <span>Analyze</span>
+                        <div class="loader-spinner" id="btn-loader" style="display: none;"></div>
+                    </button>
+                </form>
+                <div class="error-message" id="error-message"></div>
+            </div>
+        </main>
+
+        <!-- Dashboard Content (Hidden by default) -->
+        <section class="dashboard-content" id="dashboard-view" style="display: none;">
+            <div class="dashboard-header">
+                <div>
+                    <h2 class="repo-name" id="display-repo-name">owner/repo</h2>
+                    <div class="repo-meta-tags">
+                        <span class="meta-tag" id="tag-language">Python</span>
+                        <span class="meta-tag" id="tag-stars">★ 0</span>
+                        <span class="meta-tag" id="tag-forks">⑂ 0</span>
+                        <span class="meta-tag" id="tag-license">MIT</span>
+                    </div>
+                </div>
+                <button class="new-search-btn" id="new-search-btn">New Search</button>
+            </div>
+
+            <!-- Tech Stack Bar -->
+            <div class="tech-stack-container">
+                <div class="tech-stack-bar" id="tech-stack-bar">
+                    <!-- Dynamic spans injected via JS -->
+                </div>
+                <div class="tech-stack-legend" id="tech-stack-legend">
+                    <!-- Dynamic legend injected via JS -->
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- AI Summary Card -->
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <div class="card-icon">✧</div>
+                        <h3>AI Project Summary</h3>
+                    </div>
+                    <div class="card-body">
+                        <p id="display-ai-summary" class="typewriter-text"></p>
+                    </div>
+                </div>
+
+                <!-- Detailed Stats Grid Card -->
+                <div class="card stats-grid-card">
+                    <div class="card-header">
+                        <div class="card-icon">▤</div>
+                        <h3>Repository Health Metrics</h3>
+                    </div>
+                    <div class="card-body stats-4-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Commits (30d)</span>
+                            <span class="stat-value" id="stat-commits">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Active Contributors</span>
+                            <span class="stat-value" id="stat-contributors">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Avg Issue Close Time</span>
+                            <span class="stat-value" id="stat-resolution">0 days</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Open Issues</span>
+                            <span class="stat-value" id="stat-open-issues">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contribution Graph Card (NEW) -->
+                <div class="card contribution-card">
+                    <div class="card-header">
+                        <div class="card-icon">▦</div>
+                        <h3>Contribution Activity (12 Weeks)</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="calendar-wrapper">
+                            <div class="calendar-grid" id="calendar-grid">
+                                <!-- Calendar cells injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Score Card -->
+                <div class="card score-card">
+                    <div class="card-header">
+                        <div class="card-icon">⌘</div>
+                        <h3>Developer Skill Score</h3>
+                    </div>
+                    <div class="card-body score-body">
+                        <div class="score-circle">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring__circle-bg" stroke="var(--border-color)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                <circle class="progress-ring__circle" id="score-ring" stroke="var(--text-primary)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                            </svg>
+                            <div class="score-value" id="display-skill-score">0</div>
+                        </div>
+                        <!-- Score Breakdown section -->
+                        <div class="score-breakdown" id="score-breakdown-container">
+                            <!-- Dynamic points injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sustainability Card -->
+                <div class="card sustainability-card">
+                    <div class="card-header">
+                        <div class="card-icon">⎈</div>
+                        <h3>Sustainability</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="sustainability-badge" id="display-sustainability">Moderate</div>
+                        <p class="sustainability-reason" id="display-sustainability-reason">Standard maintenance detected.</p>
+                        <ul class="sustainability-factors">
+                            <li><span class="bullet"></span> Last updated: <strong id="display-updated-at">Unknown</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 AI Evaluator. Built for minimalists.</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

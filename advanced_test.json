@@ -1,0 +1,55 @@
+{
+  "ai_summary": "This project is robustly built primarily using JavaScript. It is an industry-standard repository with immense community backing. The core focus is: 'The library for web and native user interfaces.' The repository is under active development with 30 recent commits by 9 contributors. ",
+  "metadata": {
+    "active_contributors": 9,
+    "avg_resolution_days": 0.0,
+    "commits_last_30": 30,
+    "forks": 50740,
+    "language": "JavaScript",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "percentage": 68.1
+      },
+      {
+        "name": "TypeScript",
+        "percentage": 29.0
+      },
+      {
+        "name": "HTML",
+        "percentage": 1.5
+      },
+      {
+        "name": "CSS",
+        "percentage": 1.1
+      },
+      {
+        "name": "CoffeeScript",
+        "percentage": 0.2
+      }
+    ],
+    "license": "MIT",
+    "name": "react",
+    "open_issues": 1164,
+    "owner": "facebook",
+    "stars": 243917,
+    "updated_at": "2026-03-12T06:12:56Z"
+  },
+  "score_breakdown": [
+    {
+      "label": "Standard Code Complexity",
+      "value": "+15"
+    },
+    {
+      "label": "Community Validation",
+      "value": "+20"
+    },
+    {
+      "label": "High Collaboration",
+      "value": "+10"
+    }
+  ],
+  "skill_score": 85,
+  "sustainability_prediction": "High",
+  "sustainability_reason": "Very active development with multiple contributors."
+}
